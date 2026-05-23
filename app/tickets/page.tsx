@@ -1,0 +1,12 @@
+"use client";
+import Shell from "@/components/Shell"; import { useStore } from "@/lib/store"; import { Ticket, DollarSign, TrendingUp } from "lucide-react";
+export default function TicketsPage() {
+  const { events } = useStore();
+  const rows = events.flatMap((e)=>e.ticketTypes.filter((t)=>t.sold>0).map((t)=>({ event:e.title, type:t.name, price:t.price, sold:t.sold, revenue:t.sold*t.price })));
+  const totalSold = rows.reduce((s,r)=>s+r.sold,0); const totalRev = rows.reduce((s,r)=>s+r.revenue,0);
+  const summary = [{icon:Ticket,label:"Tickets Sold",value:totalSold.toLocaleString(),tint:"teal"},{icon:DollarSign,label:"Revenue",value:`$${totalRev.toLocaleString()}`,tint:"amber"},{icon:TrendingUp,label:"Avg. Order",value:`$${totalSold?Math.round(totalRev/totalSold):0}`,tint:"indigo"}];
+  return (<Shell title="Tickets" crumb="Ticketing">
+    <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">{summary.map((s,i)=>(<div key={s.label} style={{animationDelay:`${i*80}ms`}} className="animate-fade-up flex items-center gap-4 rounded-2xl border border-cardline bg-white p-5 shadow-card"><div className={`grid h-12 w-12 place-items-center rounded-xl ${s.tint==="teal"?"bg-teal/10 text-teal-deep":s.tint==="amber"?"bg-amber/10 text-amber-700":"bg-indigo-50 text-indigo-600"}`}><s.icon size={22}/></div><div><p className="text-sm text-ink-500">{s.label}</p><p className="font-display text-2xl font-semibold text-ink-800">{s.value}</p></div></div>))}</div>
+    <div className="overflow-hidden rounded-2xl border border-cardline bg-white shadow-card"><table className="w-full text-sm"><thead><tr className="border-b border-cardline bg-paper/60 text-left text-xs uppercase tracking-wide text-ink-500"><th className="px-5 py-3 font-semibold">Event</th><th className="px-5 py-3 font-semibold">Type</th><th className="px-5 py-3 font-semibold">Price</th><th className="px-5 py-3 font-semibold">Sold</th><th className="px-5 py-3 font-semibold">Revenue</th></tr></thead><tbody className="divide-y divide-cardline">{rows.map((r,i)=>(<tr key={i} className="hover:bg-paper transition-colors"><td className="px-5 py-3.5 font-medium text-ink-800">{r.event}</td><td className="px-5 py-3.5"><span className="rounded-md bg-ink-900/[0.05] px-2 py-0.5 text-xs font-semibold text-ink-700">{r.type}</span></td><td className="px-5 py-3.5 text-ink-600">${r.price}</td><td className="px-5 py-3.5 text-ink-600">{r.sold.toLocaleString()}</td><td className="px-5 py-3.5 font-semibold text-teal-deep">${r.revenue.toLocaleString()}</td></tr>))}</tbody></table></div>
+  </Shell>);
+}

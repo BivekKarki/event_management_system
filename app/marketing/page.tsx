@@ -1,0 +1,28 @@
+"use client";
+import { useState } from "react"; import Shell from "@/components/Shell"; import { Toast } from "@/components/UI"; import { useStore } from "@/lib/store"; import { Plus, Send, Mail, Share2, Eye, MousePointerClick, Users } from "lucide-react";
+export default function MarketingPage() {
+  const { events, campaigns, addCampaign, sendCampaign } = useStore();
+  const [show, setShow] = useState(false); const [toast, setToast] = useState("");
+  const [f, setF] = useState({ eventId: "", name: "", channel: "email", subject: "" });
+  const inp = "w-full rounded-xl border border-cardline bg-white px-3.5 py-2.5 text-sm outline-none focus:border-teal focus:ring-2 focus:ring-teal/15";
+  const save = () => { if (!f.name||!f.eventId) return; addCampaign({ eventId:f.eventId, name:f.name, channel:f.channel, subject:f.subject, status:"draft", recipients:0, opens:0, clicks:0 }); setShow(false); setF({ eventId:"", name:"", channel:"email", subject:"" }); setToast("Campaign created ✓"); };
+  const send = (id: string) => { sendCampaign(id); setToast("Campaign sent! 🚀"); };
+  const st: Record<string,string> = { draft:"bg-slate-100 text-slate-600", scheduled:"bg-amber/10 text-amber-700", sent:"bg-teal/10 text-teal-deep" };
+  return (<Shell title="Marketing" crumb="Campaigns">
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <p className="text-sm text-ink-500">Manage email and social campaigns across your events.</p>
+      <button onClick={()=>setShow(!show)} className="flex items-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-sm font-semibold text-white shadow-card hover:scale-[1.02] transition-transform"><Plus size={16}/> New Campaign</button>
+    </div>
+    {show && (<div className="mb-5 animate-scale-in rounded-2xl border border-teal/30 bg-white p-6 shadow-card"><h3 className="mb-4 font-display text-lg font-semibold text-ink-800">New Campaign</h3><div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Event</label><select className={inp} value={f.eventId} onChange={(e)=>setF({...f,eventId:e.target.value})}><option value="">Select…</option>{events.map((e)=><option key={e.id} value={e.id}>{e.title}</option>)}</select></div><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Channel</label><select className={inp} value={f.channel} onChange={(e)=>setF({...f,channel:e.target.value})}><option value="email">Email</option><option value="social">Social</option><option value="sms">SMS</option></select></div><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Campaign Name</label><input className={inp} value={f.name} onChange={(e)=>setF({...f,name:e.target.value})} placeholder="Early Bird Launch"/></div><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Subject</label><input className={inp} value={f.subject} onChange={(e)=>setF({...f,subject:e.target.value})} placeholder="Don't miss out!"/></div></div><div className="mt-4 flex gap-3"><button onClick={save} className="rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink-800">Create</button><button onClick={()=>setShow(false)} className="rounded-xl border border-cardline px-5 py-2.5 text-sm font-semibold text-ink-600 hover:bg-paper">Cancel</button></div></div>)}
+    <div className="space-y-3">{campaigns.map((c,i)=>{const ev=events.find((e)=>e.id===c.eventId); return (
+      <div key={c.id} style={{animationDelay:`${i*60}ms`}} className="animate-fade-up rounded-2xl border border-cardline bg-white p-5 shadow-card hover:shadow-lift transition-shadow">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-3"><p className="font-display text-lg font-semibold text-ink-800">{c.name}</p><span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${st[c.status]}`}>{c.status}</span></div><p className="mt-0.5 text-sm text-ink-500">{ev?.title} • {c.channel==="email"?<Mail size={13} className="inline"/>:<Share2 size={13} className="inline"/>} {c.channel}</p>{c.subject&&<p className="mt-1 text-sm text-ink-600 italic">&ldquo;{c.subject}&rdquo;</p>}</div>
+          {c.status==="draft"&&<button onClick={()=>send(c.id)} className="flex items-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-deep"><Send size={14}/> Send</button>}
+        </div>
+        {c.status==="sent"&&<div className="mt-4 grid grid-cols-3 gap-3"><div className="flex items-center gap-2 rounded-xl bg-paper p-3"><Users size={16} className="text-ink-500"/><div><p className="text-xs text-ink-500">Recipients</p><p className="font-semibold text-ink-800">{c.recipients.toLocaleString()}</p></div></div><div className="flex items-center gap-2 rounded-xl bg-paper p-3"><Eye size={16} className="text-ink-500"/><div><p className="text-xs text-ink-500">Opens</p><p className="font-semibold text-ink-800">{c.opens.toLocaleString()} <span className="text-xs text-ink-500">({c.recipients?Math.round((c.opens/c.recipients)*100):0}%)</span></p></div></div><div className="flex items-center gap-2 rounded-xl bg-paper p-3"><MousePointerClick size={16} className="text-ink-500"/><div><p className="text-xs text-ink-500">Clicks</p><p className="font-semibold text-ink-800">{c.clicks.toLocaleString()} <span className="text-xs text-ink-500">({c.recipients?Math.round((c.clicks/c.recipients)*100):0}%)</span></p></div></div></div>}
+      </div>);})}
+    </div>
+    {toast&&<Toast message={toast} onClose={()=>setToast("")}/>}
+  </Shell>);
+}

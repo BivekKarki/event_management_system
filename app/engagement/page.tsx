@@ -1,0 +1,24 @@
+"use client";
+import { useState } from "react"; import Shell from "@/components/Shell"; import { Toast } from "@/components/UI"; import { useStore } from "@/lib/store"; import { Star, MessageSquareHeart, Plus } from "lucide-react";
+export default function EngagementPage() {
+  const { events, feedback, addFeedback } = useStore();
+  const [show, setShow] = useState(false); const [toast, setToast] = useState("");
+  const [f, setF] = useState({ eventId:"", attendee:"", rating:5, comment:"" });
+  const inp = "w-full rounded-xl border border-cardline bg-white px-3.5 py-2.5 text-sm outline-none focus:border-teal focus:ring-2 focus:ring-teal/15";
+  const save = () => { if(!f.eventId||!f.attendee) return; addFeedback(f); setShow(false); setF({eventId:"",attendee:"",rating:5,comment:""}); setToast("Feedback submitted ✓"); };
+  const avg = feedback.length ? (feedback.reduce((s,fb)=>s+fb.rating,0)/feedback.length).toFixed(1) : "—";
+  return (<Shell title="Engagement" crumb="Feedback & Ratings">
+    <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="animate-fade-up flex items-center gap-4 rounded-2xl border border-cardline bg-white p-5 shadow-card"><div className="grid h-12 w-12 place-items-center rounded-xl bg-amber/10 text-amber-700"><Star size={22}/></div><div><p className="text-sm text-ink-500">Avg Rating</p><p className="font-display text-3xl font-semibold text-ink-800">{avg}</p></div></div>
+      <div className="animate-fade-up flex items-center gap-4 rounded-2xl border border-cardline bg-white p-5 shadow-card" style={{animationDelay:"80ms"}}><div className="grid h-12 w-12 place-items-center rounded-xl bg-teal/10 text-teal-deep"><MessageSquareHeart size={22}/></div><div><p className="text-sm text-ink-500">Total Responses</p><p className="font-display text-3xl font-semibold text-ink-800">{feedback.length}</p></div></div>
+      <div className="animate-fade-up flex items-center justify-center rounded-2xl border border-cardline bg-white p-5 shadow-card" style={{animationDelay:"160ms"}}><button onClick={()=>setShow(!show)} className="flex items-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-deep"><Plus size={16}/> Add Feedback</button></div>
+    </div>
+    {show && (<div className="mb-5 animate-scale-in rounded-2xl border border-teal/30 bg-white p-6 shadow-card"><h3 className="mb-4 font-display text-lg font-semibold text-ink-800">New Feedback</h3><div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Event</label><select className={inp} value={f.eventId} onChange={(e)=>setF({...f,eventId:e.target.value})}><option value="">Select…</option>{events.map((e)=><option key={e.id} value={e.id}>{e.title}</option>)}</select></div><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Your Name</label><input className={inp} value={f.attendee} onChange={(e)=>setF({...f,attendee:e.target.value})}/></div><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Rating</label><div className="flex gap-1">{[1,2,3,4,5].map((n)=>(<button key={n} onClick={()=>setF({...f,rating:n})} className={`grid h-10 w-10 place-items-center rounded-lg text-lg ${n<=f.rating?"bg-amber/20 text-amber":"bg-paper text-ink-500"}`}>★</button>))}</div></div><div><label className="mb-1.5 block text-sm font-medium text-ink-600">Comment</label><input className={inp} value={f.comment} onChange={(e)=>setF({...f,comment:e.target.value})} placeholder="Great event!"/></div></div><div className="mt-4 flex gap-3"><button onClick={save} className="rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink-800">Submit</button><button onClick={()=>setShow(false)} className="rounded-xl border border-cardline px-5 py-2.5 text-sm font-semibold text-ink-600 hover:bg-paper">Cancel</button></div></div>)}
+    <div className="space-y-3">{feedback.map((fb,i)=>{const ev=events.find((e)=>e.id===fb.eventId); return (
+      <div key={fb.id} style={{animationDelay:`${i*50}ms`}} className="animate-fade-up rounded-2xl border border-cardline bg-white p-5 shadow-card">
+        <div className="flex items-start gap-4"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber to-amber-soft text-sm font-bold text-ink-900">{fb.attendee.split(" ").map((n)=>n[0]).join("")}</div><div className="min-w-0 flex-1"><div className="flex items-center gap-2"><p className="font-semibold text-ink-800">{fb.attendee}</p><span className="text-xs text-ink-500">{ev?.title}</span></div><div className="mt-1 flex gap-0.5">{Array.from({length:5},(_,j)=>(<span key={j} className={`text-sm ${j<fb.rating?"text-amber":"text-ink-500/20"}`}>★</span>))}</div>{fb.comment&&<p className="mt-2 text-sm text-ink-600">{fb.comment}</p>}</div></div>
+      </div>);})}
+    </div>
+    {toast&&<Toast message={toast} onClose={()=>setToast("")}/>}
+  </Shell>);
+}

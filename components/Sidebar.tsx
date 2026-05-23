@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { NAV } from "@/lib/nav";
 import { useStore } from "@/lib/store";
-import { CalendarPlus, LogOut, Sparkles } from "lucide-react";
+import { CalendarPlus, LogOut } from "lucide-react";
+import { LogoMark } from "./Logo";
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -12,8 +13,8 @@ export default function Sidebar() {
   return (
     <aside className="grain relative flex w-[240px] shrink-0 flex-col bg-ink-900 text-slate-300 overflow-y-auto">
       <div className="flex items-center gap-2.5 px-5 pb-4 pt-6">
-        <div className="grid h-9 w-9 place-items-center rounded-xl bg-teal text-ink-900 shadow-lift"><Sparkles size={18} strokeWidth={2.5}/></div>
-        <div className="leading-tight"><p className="font-display text-lg font-semibold text-white">EventHub</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Console</p></div>
+        <LogoMark size={32} />
+        <div className="leading-tight"><p className="font-display text-lg font-semibold text-white">Eventora</p><p className="text-[10px] uppercase tracking-[0.18em] text-slate-500">Console</p></div>
       </div>
       <div className="px-3 pb-2"><Link href="/events/create" className="group flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-teal to-teal-deep px-4 py-2.5 text-sm font-semibold text-white shadow-lift transition-transform hover:scale-[1.02]"><CalendarPlus size={16}/>Create Event</Link></div>
       <nav className="mt-2 flex-1 space-y-0.5 px-2">

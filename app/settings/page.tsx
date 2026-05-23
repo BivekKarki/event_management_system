@@ -2,7 +2,7 @@
 import { useState } from "react"; import Shell from "@/components/Shell"; import { Toast } from "@/components/UI"; import { useStore } from "@/lib/store"; import { Save } from "lucide-react";
 export default function SettingsPage() {
   const { user } = useStore(); const [toast, setToast] = useState("");
-  const [f, setF] = useState({ name:user?.name??"", email:user?.email??"", org:"EventHub Pty Ltd", tz:"Australia/Darwin" });
+  const [f, setF] = useState({ name:user?.name??"", email:user?.email??"", org:"Eventora Pty Ltd", tz:"Australia/Darwin" });
   const [prefs, setPrefs] = useState({ emailNotif:true, smsNotif:false, darkMode:false, twoFactor:true });
   const inp = "w-full rounded-xl border border-cardline bg-white px-3.5 py-2.5 text-sm outline-none focus:border-teal focus:ring-2 focus:ring-teal/15";
   const Toggle = ({ on, toggle }: { on:boolean; toggle:()=>void }) => (<button onClick={toggle} className={`relative h-6 w-11 rounded-full transition-colors ${on?"bg-teal":"bg-slate-300"}`}><span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${on?"translate-x-5":""}`}/></button>);

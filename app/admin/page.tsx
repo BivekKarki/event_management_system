@@ -13,9 +13,9 @@ export default function AdminPage() {
     { icon:TrendingUp, label:"Total Revenue", value:`$${revenue.toLocaleString()}`, color:"bg-emerald-50 text-emerald-700" },
   ];
   const users = [
-    { name:"John Doe", email:"john@eventhub.io", role:"Organizer", status:"Active" },
-    { name:"Jane Smith", email:"jane@email.com", role:"Attendee", status:"Active" },
-    { name:"Admin User", email:"admin@eventhub.io", role:"Admin", status:"Active" },
+    { name:"Bivek Karki", email:"bivek@eventora.io", role:"Organizer", status:"Active" },
+    { name:"Jane Smith", email:"jane@eventora.io", role:"Attendee", status:"Active" },
+    { name:"Admin User", email:"admin@eventora.io", role:"Admin", status:"Active" },
   ];
   return (
     <Shell title="Admin Panel" crumb="Administration">

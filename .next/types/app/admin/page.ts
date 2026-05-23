@@ -1,8 +1,8 @@
-// File: C:\Users\bivek\Downloads\eventhub-frontend\app\attendees\page.tsx
-import * as entry from '../../../../app/attendees/page.js'
+// File: C:\Users\bivek\Downloads\eventhub-frontend\app\admin\page.tsx
+import * as entry from '../../../../app/admin/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
-type TEntry = typeof import('../../../../app/attendees/page.js')
+type TEntry = typeof import('../../../../app/admin/page.js')
 
 type SegmentParams<T extends Object = any> = T extends Record<string, any>
   ? { [K in keyof T]: T[K] extends string ? string | string[] | undefined : never }

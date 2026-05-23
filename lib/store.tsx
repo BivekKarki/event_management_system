@@ -139,8 +139,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [integrations, setIntegrations] = useState(INTEGRATIONS);
 
   const login = useCallback((email: string, pass: string) => {
-    if (email === "admin@eventhub.io" && pass === "admin123") { setUser({ name:"Admin User", email, role:"admin" }); return true; }
-    if (email === "john@eventhub.io" && pass === "demo1234") { setUser({ name:"John Doe", email, role:"organizer" }); return true; }
+    if (email === "admin@eventora.io" && pass === "admin123") { setUser({ name:"Admin User", email, role:"admin" }); return true; }
+    if (email === "bivek@eventora.io" && pass === "demo1234") { setUser({ name:"Bivek Karki", email, role:"organizer" }); return true; }
     if (email === "jane@email.com" && pass === "attendee") { setUser({ name:"Jane Smith", email, role:"attendee" }); return true; }
     return false;
   }, []);

@@ -45,7 +45,7 @@ export default function LoginPage() {
           </form>
           {error && <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-600">{error}</div>}
           <div className="mt-5 rounded-xl border border-teal/20 bg-teal/[0.04] px-4 py-3 text-xs text-ink-700 space-y-1">
-            <p className="font-semibold uppercase tracking-wide text-teal-deep mb-1">Demo accounts</p>
+            <p className="font-semibold uppercase tracking-wide text-teal-deep mb-1">Test accounts</p>
             <p><span className="font-mono">admin@eventora.io</span> / <span className="font-mono">admin123</span> <span className="text-ink-500">(Admin)</span></p>
             <p><span className="font-mono">bivek@eventora.io</span> / <span className="font-mono">demo1234</span> <span className="text-ink-500">(Organizer)</span></p>
             <p><span className="font-mono">jane@email.com</span> / <span className="font-mono">attendee</span> <span className="text-ink-500">(Attendee)</span></p>
